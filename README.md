@@ -1,7 +1,21 @@
-# gk-assist
+# gk-assist: Vesper V2.0
 
 Auto-play assist for the Roblox table tennis game **GeceKortu**, made for **Matcha**.
 It sees the ball and both paddles and plays by moving your mouse. It writes no game memory.
+
+## Read this first: match data is shared
+
+After each match the script sends this to the developer:
+
+- ball and paddle positions (yours and your opponent's)
+- the score and the length of the match
+- shot counts (played, missed, out, net) and which version was used
+- **your opponent's name** as the scoreboard shows it
+
+Nothing that identifies you is sent: no username and no account details. The data is used to improve the AI.
+There is no off switch, so do not run the script if you do not want to share this.
+
+The same positions are also saved on your own PC in the Matcha workspace (`gk_play_*.txt`).
 
 ## Load it
 
@@ -12,45 +26,42 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/Killauracy/gk-assist/
 | Key | What it does |
 |---|---|
 | **Q** | Turn the assist on or off |
+| **F1** | Newest version (loaded by default) |
+| **F2** | The version before |
 | **End** | Unload the script |
 
 It starts switched off. The first time you turn it on it makes a few small paddle moves to measure your mouse, then it plays. Load it again after joining another server.
 
+## New in V2.0
+
+- **Stronger shot AI:** in the simulator it wins 55 to 59% of points against the previous one, with fewer balls out or into the net.
+- **Moves like a real player:** copied from recorded matches, including what happens after a point, while waiting, between shots and before a serve.
+- **Less repetitive:** fewer snake and hook shots, more variety in movement.
+- **Fake smash:** a swing that looks like a smash and drops short.
+- **Two versions in one:** switch with F1 and F2. A switch waits until the rally is over.
+- **Automatic match data:** see above.
+- **Fixed:** misses caused by lag and points counted too early.
+
 ## Features
 
 - **Full play:** returns, rallies and serves on its own.
-- **Seven kinds of shots:** power, drive, push, drop, snake, hook and a quick block when there is no time.
-- **Eight serves:** fast, short, side-spin and fake serves. It never repeats one of its last three.
+- **Shots:** power, drive, push, drop, snake, hook, fake smash and a quick block when there is no time.
+- **Eight serves:** fast, short, side-spin and fake serves.
 - **Aims all over the table:** left, right, deep, and short balls just behind the net.
 - **Reads the opponent:** uses their paddle swing to guess where the ball will go.
-- **Human-like movement:** smooth arm motion, backswing, follow-through and a light sway instead of standing still.
 - **Lets bad balls go:** does not chase a ball that is going out.
-- **On-screen labels** for the special shots and serves.
-
-## New in v3.2
-
-- **Celebrates won points:** a loose shake, or big circles after a long rally or a trick shot. Different every time.
-- **Lost points:** the paddle sinks down slowly.
-- **Stays where the point ended** and keeps waving there, instead of returning to the middle.
-- **Fewer short stops** after a hit.
-- **Leaves your cursor alone** once the match is over, until the next serve.
-
-## Since the last upload (v3.0 and v3.1)
-
-- Shots, aim and serves are now chosen by a small neural network that learned by playing against itself.
-- New movement, more shot variety, and a better forecast of the ball, bounces and spin.
-- Fixed misses caused by uneven ball timing in real matches.
 
 ## Training
 
-The built-in model learned in a simulator that follows the game's rules and ball physics, with many matches running at once:
+The AI learned in a simulator that follows the game's rules and ball physics, with many matches running at once.
 
-| | |
+| All training so far | |
 |---|---|
-| Real time | 30 minutes |
-| Simulated play | 1,042 hours (about 43 days) |
-| Matches | 42,849 |
-| Ball hits | 3,994,034 |
-| Decisions learned from | 7,731,077 |
+| Simulated play | about 12,200 hours (about 500 days) |
+| Decisions learned from | about 85 million |
 
-In the simulator it won 94% of points on average against a mix of opponents. The untrained version won 73%.
+These totals include experiments that did not make it into the script. Simulator results are not a promise for real matches.
+
+## Bugs and ideas
+
+Send a DM with what happened and when, and attach `gk_session.txt` from your Matcha workspace folder if you can.
